@@ -1,0 +1,7 @@
+﻿tools/
+_probe/
+_verify/
+build/
+_evidence/
+publish/
+*.pyc
