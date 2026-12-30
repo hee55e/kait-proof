@@ -1,91 +1,39 @@
-<div align="center">
+# KAIT Studio / Would you ship these together?
 
-# KAIT
+**[Watch the 29-second run](https://raw.githubusercontent.com/hee55e/kait-proof/master/railmoth/studio.mp4) · [Try the Studio card](https://hee55e.github.io/kait-public/) · [Get the poster](railmoth/poster.png) · [Get the square](railmoth/square.png)**
 
-**[Studio 카드 직접 체험 · Try a live Studio card →](https://hee55e.github.io/kait-public/)**
+[![RAILMOTH — one brief, two files. Play the recording.](railmoth/cover.png)](https://raw.githubusercontent.com/hee55e/kait-proof/master/railmoth/studio.mp4)
 
-공연 정보 하나로 포스터와 정사각형 이미지 만들기 · 로그인 없는 브라우저 예시 · AI 모델 호출 없음
+A designer changes the time on one export. The artwork still looks right. Can another agent spot the difference **without seeing the brief**?
 
-**AI 에이전트를 만들고 운영하는 실행 환경**
+**Hee Lee (이강희) · 30 December 2026** · Fictional Seoul show. The two downloads above are the correct pair.
 
-AI는 그래프다. 노드에 모델·도구·기억을 바인딩하고, 그 위에서 에이전트가 일한다.
+### Follow the handoff
 
-[**136초 데모 영상 보기 →**](kait-demo-2026-12-11.mp4)
+1. **Brief.** A KAIT creative agent named the act RAILMOTH and chose Acid ink for a late show in Seoul. [Its reply](brief.json) includes the concept. The Studio artwork is procedural, not an AI-generated illustration.
+2. **Export.** I passed the three form fields to [the public Studio build](https://github.com/hee55e/kait-public/tree/1ca026f07dbcf077fc15e3d20cb6fe994974e50c) through [Playwright](replay.py). With Square enabled, the card produced a 1440 × 1800 poster and a 1440 × 1440 post. With Square disabled, it produced the same poster, byte for byte. [Screen](railmoth/studio.png) · [Sizes, hashes and reply previews](railmoth/run.json)
+3. **Read the pixels.** I sent only the exported images to a separate KAIT agent. In a fresh session I paired the original poster with a [deliberately changed square](railmoth/control.png). The reader received neither the answer nor the source fields.
 
-</div>
+| Pair | Poster | Square | Reader output |
+|---|---|---|---|
+| Original | 23:30 | 23:30 | [Four matching fields](railmoth/readback.json) |
+| Changed time | 23:30 | 23:50 | [Time differed by 20 minutes](railmoth/control-readback.json) |
 
----
+The video combines a continuous browser recording with caption cards summarizing the agent replies. The JSON files contain the extracted answers, not signed logs. Two trials illustrate a workflow, not a reliability score. The browser card runs offline; it does not call a model. I coordinated the agents separately in KAIT. No Grok inference is claimed.
 
-## 무엇인가
+### Replay the browser step
 
-KAIT는 AI 에이전트를 **조립하고, 돌리고, 재시작해도 이어지게 만드는** 런타임입니다.
+In [Studio](https://hee55e.github.io/kait-public/), enter `RAILMOTH`, `SAT 16 JAN / SEOUL / 23:30`, choose Acid, leave frequency at 38, and run both. Download Square separately. Change only the time to `23:50` and run again to make the control.
 
-에이전트 하나를 잘 부르는 도구가 아닙니다. 여러 AI가 같은 기억과 도구와 규율 위에서 역할을 나눠 일하게 만드는 환경입니다.
-
-| | 일반적인 AI 코딩 도구 | KAIT |
-| :-- | :-- | :-- |
-| 단위 | 하나의 에이전트 | 에이전트를 담는 런타임 |
-| 범위 | 코드 편집·실행 | 코드 + 브라우저 + 데스크톱 + 기억 + 스케줄러가 한 그래프 |
-| 기억 | 세션 중심 | 세션이 끝나도 남는 durable 기억 |
-| 다중 AI | 사람이 각각 호출 | AI끼리 위임하고 결과를 통합 |
-| 재시작 | 세션 단위로 다시 시작 | 기록에서 복구해 이어서 완주 |
-
-Claude Code나 Codex를 대체하지 않습니다. KAIT는 그런 실행자들을 **어떤 역할로, 어떤 기억을 갖고, 어떤 도구를 쓰게 할지** 소유하는 층입니다.
-
-## 화면
-
-![KAIT Studio — 그래프 캔버스에 올린 프로세서 노드](assets/kait-studio.png)
-
-그래프 캔버스에 프로세서 노드 하나를 올린 상태입니다. 노드 카드에 모델과 바인딩된 도구·컨텍스트 필터 수가 그대로 보입니다. 좌측은 AI 인스턴스 트리, 우측은 같은 그래프를 파일로 보는 Code 뷰입니다.
-
-## 핵심 개념
-
-**AI는 그래프다.** 노드와 엣지로 조립합니다. 중심에는 **프로세서 노드**가 있고, 거기에 모델·도구·컨텍스트 필터·스킬을 바인딩합니다.
-
-| 구성 | 역할 |
-| :-- | :-- |
-| **Processor Node** | 모델·도구·필터·스킬의 단일 소유 지점. 에이전트 설정이 흩어지면 재현이 불가능해지기 때문 |
-| **Context Filter Chain** | 프로필 → 코퍼스 → 히스토리 → 프롬프트 → 인덱스 순서로 조립. 캐시가 깨지는 지점은 대부분 순서 문제 |
-| **Corpus** | 세션 밖에 남는 기억. 상시 주입·색인·검색전용 3단 투영 |
-| **Trigger** | 시간·조건 기반 자율 발화. 말을 걸지 않아도 시스템이 자기 결손을 발견하기 위해 |
-| **AI Network** | AI 간 위임과 결과 통합. 한 모델에 모든 전문성을 넣는 것보다 역할 분담이 정확하고 싸다 |
-| **Execution Journal** | 턴·도구 호출의 durable 기록과 재시작 후 복구 |
-| **Surface** | 같은 백엔드에 여러 UI. 백엔드와 프론트를 분리해 하나의 엔진에 여러 표면을 붙인다 |
-
-## 지금 설치할 수 있는 것
-
-코어 런타임은 비공개입니다. 대신 그 런타임이 실제로 쓰는 계약 계층을 독립 라이브러리로 공개했습니다. 둘 다 **의존성 0, 표준 라이브러리만** 사용합니다.
-
-| 라이브러리 | 보장하는 것 | 테스트 |
-| :-- | :-- | :-- |
-| [**browser-contract**](https://github.com/hee55e/browser-contract) | 브라우저 자동화가 지켜야 할 규칙을 강제하고, 유효해 보이지만 틀린 요청을 거부한다 | 277 passed · 16 skipped |
-| [**grok-contract**](https://github.com/hee55e/grok-contract) | xAI Grok API의 모델별 차이를 해석해, 요청이 나가기 전에 읽을 수 있는 오류로 막는다 | 250 tests |
-
-```bash
-pip install browser-contract
-pip install grok-contract
+```sh
+git clone https://github.com/hee55e/kait-proof
+git clone https://github.com/hee55e/kait-public
+git -C kait-public checkout 1ca026f07dbcf077fc15e3d20cb6fe994974e50c
+python -m pip install playwright pillow
+python -m playwright install chromium
+python kait-proof/replay.py kait-public output
 ```
 
-Python 3.10+ · CI 매트릭스 3.10 / 3.11 / 3.12 통과.
+The script compares the two poster exports within one run. Fonts and browser versions can change hashes across machines. It does not invoke the agents. [Grok request library](https://github.com/hee55e/grok-contract)
 
-## 데모에서 실제로 일어나는 일
-
-영상은 전부 실행 중인 시스템의 화면 캡처입니다. 마지막 구간은 한 번의 과업 완주를 끊김 없이 담았습니다.
-
-1. Studio가 로드되고 그래프 캔버스에 프로세서 노드가 올라온다
-2. Code 뷰에서 같은 그래프가 `nodes/` · `processors/` · `manifest.json` · `pipeline.yaml`로 파일 시스템에 실체로 존재하는 것을 확인한다
-3. 커넥터 도구 바인딩 화면 — 네이티브·MCP·외부 도구가 한 목록에 있고, 그중 일부만 노드에 바인딩되어 있다
-4. 채팅에 실제 과업을 전송하고, 에이전트가 도구를 호출하고, 결과 표가 화면에 남는 것까지 한 테이크
-
-전송한 과업은 저장소에서 pytest 스위트를 한 번 실행하고 통과·스킵·실패 개수와 소요 시간을 요약하는 것이었고, 화면에 남은 결과는 **통과 277 / 스킵 16 / 실패 0 / 소요 9.25s**, `exit code 0`입니다.
-
-## 상태
-
-- 코어 런타임은 비공개입니다. 이 저장소는 데모 영상과 제품 소개입니다.
-- 설치 패키지(실행 파일)는 아직 배포하지 않았습니다.
-- 공개된 것은 위 계약 라이브러리 두 개이며, 각 저장소에서 클론 후 바로 테스트를 재현할 수 있습니다.
-
-## 링크
-
-- [browser-contract](https://github.com/hee55e/browser-contract) — 브라우저 자동화 계약 계층
-- [grok-contract](https://github.com/hee55e/grok-contract) — xAI Grok API 계약 계층
+**한국어** · 공연 정보 하나로 두 규격의 이미지를 저장하고, 원본 정보를 받지 않은 다른 에이전트가 이미지에서 공연 정보를 읽었습니다. 비교용 정사각형의 시간만 20분 늦췄을 때 그 차이를 찾아냈습니다. 위 체험은 로그인 없이 실행되며, 에이전트 호출은 별도입니다.

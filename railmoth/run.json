@@ -1,0 +1,27 @@
+{
+  "app_sha256": "4e65b83beef051a5a52fb158dfdf2d9e2931759f7fa33ef9e1f7e9dc0f579598",
+  "chromium": "159.0.8154.6",
+  "poster.png": {
+    "size": [
+      1440,
+      1800
+    ],
+    "sha256": "37ff3161e09363f841fed27bf531bab0ddd94ff79e34a8c9daec8f706982a8ca"
+  },
+  "square.png": {
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "6cbc0c0b831fb5cdd8db5b263007dedd7a1da3a2bbe29293863aea0974b35bbf"
+  },
+  "preview": "Keep the poster and square for RAILMOTH — SAT 16 JAN / SEOUL / 23:30. Use Acid ink at frequency 38.",
+  "solo.png": {
+    "size": [
+      1440,
+      1800
+    ],
+    "sha256": "37ff3161e09363f841fed27bf531bab0ddd94ff79e34a8c9daec8f706982a8ca"
+  },
+  "solo_preview": "Keep the poster for RAILMOTH — SAT 16 JAN / SEOUL / 23:30. Use Acid ink at frequency 38."
+}
