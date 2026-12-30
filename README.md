@@ -2,6 +2,10 @@
 
 # KAIT
 
+**[Studio 카드 직접 체험 · Try a live Studio card →](https://hee55e.github.io/kait-public/)**
+
+공연 정보 하나로 포스터와 정사각형 이미지 만들기 · 로그인 없는 브라우저 예시 · AI 모델 호출 없음
+
 **AI 에이전트를 만들고 운영하는 실행 환경**
 
 AI는 그래프다. 노드에 모델·도구·기억을 바인딩하고, 그 위에서 에이전트가 일한다.
