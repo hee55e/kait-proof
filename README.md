@@ -24,19 +24,40 @@ The database was read after each step. After the final save it held one `ai_inst
 - **Two nodes, no edges.** A drag from the node port opened the node panel instead of connecting. The graph is not a working pipeline.
 - **One run, one fresh database.** It is a recording of a single session, not a reliability measurement.
 
+### Measured after the recording (not in the video)
+
+Later work in the same workroom is written up in
+[workroom/measured-20270102.md](workroom/measured-20270102.md) — text and evidence, with no
+video. In short:
+
+- a local model runs **inside** the workroom (llama.cpp, qwen2.5-1.5b-instruct-q4_k_m, loopback only);
+- a saved four-node graph executes: one API call produces three model requests and a final answer;
+- an **await** edge is a barrier and a data route (with it the target receives both source outputs; without it only the last node's), while a **linear** edge sets order only;
+- `pac stop` → `pac start` brings the supervised services back with no manual command, and the saved graph runs again with no PUT;
+- several defects are open and recorded there (a runtime-injected ledger block that derails both models, unresolved `${...}` expressions leaking as literal text, a linear fan-out returning HTTP 500).
+
+That page states what each measurement does and does not prove. The video above still shows
+only saving and reopening.
+
 ### Repeating it
 
 The workroom is a persistent container. Its notes are in `E:/AI_Projects/kait-demo/studio-workroom/` on the author's machine (not published): `computer_id.txt`, `guestui.py` (computer-server `/cmd` helper), `guest_capture.py` (guest-side X11 capture), `budget.py` (free-space and writable-layer check before writing).
 
 ```text
 start   pac.exe start --computer <id>
-backend docker exec <container> bash -lc "cd /home/cua/kait && source env.sh && nohup .venv/bin/python -m kait_os_main.run --profile client_local --port 17801 &"
-open    DISPLAY=:1 chromium --app=http://127.0.0.1:17801/index.html
+open    /home/cua/kait/open-studio.sh   (inside the guest; starts chromium when X, backend, index and model server are up)
 record  guest_capture.py 0 60 1440 840 55   (inside the guest, XAUTHORITY=/root/.Xauthority)
 stop    pac.exe stop --computer <id>
 ```
 
-The writable layer is about 1.9 GiB (Python environment 1.3 GiB, frontend build 420 MiB, backend source 225 MiB). Cleanup used: pip cache and `__pycache__` removed; the workspace is stopped when not in use.
+Since the recording, the workroom's services (display, input server, VNC, backend, model
+server, logging proxy) are supervised inside the container, so `pac start` brings them back
+without the manual backend command shown in earlier notes. Readiness is polled: right after
+resume `/health` is still unreachable for roughly 35 seconds.
+
+The writable layer is about 2.9 GiB (model 1.07 GiB, Python environment 997 MiB, frontend
+build 420 MiB, backend source 192 MiB, llama.cpp 61 MiB). Logs now rotate (10 MB for
+supervised programs, 5 MB for capture files) so they no longer grow with every request.
 
 ---
 
