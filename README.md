@@ -1,39 +1,45 @@
-# KAIT Studio / Would you ship these together?
+# KAIT Studio — recorded in an independent workroom
 
-**[Watch the 29-second run](https://raw.githubusercontent.com/hee55e/kait-proof/master/railmoth/studio.mp4) · [Try the Studio card](https://hee55e.github.io/kait-public/) · [Get the poster](railmoth/poster.png) · [Get the square](railmoth/square.png)**
+**[Watch the 29-second recording](https://raw.githubusercontent.com/hee55e/kait-proof/master/workroom/studio-workroom.mp4)** · [Screens](workroom/) · [Run record](workroom/run.json)
 
-[![RAILMOTH — one brief, two files. Play the recording.](railmoth/cover.png)](https://raw.githubusercontent.com/hee55e/kait-proof/master/railmoth/studio.mp4)
+[![KAIT Studio opened in an isolated Linux workroom](workroom/01-start.jpg)](https://raw.githubusercontent.com/hee55e/kait-proof/master/workroom/studio-workroom.mp4)
 
-A designer changes the time on one export. The artwork still looks right. Can another agent spot the difference **without seeing the brief**?
+A Linux workroom was started as an isolated container (its own display, dedicated network, no host mounts). Inside it the current KAIT Studio frontend was served by the current KAIT backend on a fresh, empty SQLite database. The recording is the guest screen, captured inside the guest while the guest was operated through its own computer-server.
 
-**Hee Lee (이강희) · 30 December 2026** · Fictional Seoul show. The two downloads above are the correct pair.
+**Hee Lee (이강희) · 2 January 2027**
 
-### Follow the handoff
+### What the recording shows
 
-1. **Brief.** A KAIT creative agent named the act RAILMOTH and chose Acid ink for a late show in Seoul. [Its reply](brief.json) includes the concept. The Studio artwork is procedural, not an AI-generated illustration.
-2. **Export.** I passed the three form fields to [the public Studio build](https://github.com/hee55e/kait-public/tree/1ca026f07dbcf077fc15e3d20cb6fe994974e50c) through [Playwright](replay.py). With Square enabled, the card produced a 1440 × 1800 poster and a 1440 × 1440 post. With Square disabled, it produced the same poster, byte for byte. [Screen](railmoth/studio.png) · [Sizes, hashes and reply previews](railmoth/run.json)
-3. **Read the pixels.** I sent only the exported images to a separate KAIT agent. In a fresh session I paired the original poster with a [deliberately changed square](railmoth/control.png). The reader received neither the answer nor the source fields.
+1. **Sign in.** A disposable local account is typed into the Studio sign-in form.
+2. **Create.** *Create New AI* → name `Workroom Scout` → Save. The AI Explorer then lists one instance.
+3. **Build.** An **LLM Node** is placed on the canvas and saved.
+4. **Move and save.** The node is dragged, then the Output node is dragged; **Save** is pressed after each move.
+5. **Reopen.** The page is reloaded and the graph comes back from the database with both nodes in their saved positions.
 
-| Pair | Poster | Square | Reader output |
-|---|---|---|---|
-| Original | 23:30 | 23:30 | [Four matching fields](railmoth/readback.json) |
-| Changed time | 23:30 | 23:50 | [Time differed by 20 minutes](railmoth/control-readback.json) |
+The database was read after each step. After the final save it held one `ai_instances` row (`ff93d3c0-681b-403a-a7b3-dca59972c8df`) whose `cognitive_pipeline` contained two nodes — `llm_node` at (137, 240) and `output_node` at (244, 473) — and zero edges. The same graph was on screen after a full browser restart as well. [run.json](workroom/run.json) lists the steps, timestamps and file hashes.
 
-The video combines a continuous browser recording with caption cards summarizing the agent replies. The JSON files contain the extracted answers, not signed logs. Two trials illustrate a workflow, not a reliability score. The browser card runs offline; it does not call a model. I coordinated the agents separately in KAIT. No Grok inference is claimed.
+### What it does not show
 
-### Replay the browser step
+- **No model was called.** No LLM provider is connected in this workroom, so the LLM node carries a warning badge. This is graph editing, saving and reopening — not inference.
+- **Two nodes, no edges.** A drag from the node port opened the node panel instead of connecting. The graph is not a working pipeline.
+- **One run, one fresh database.** It is a recording of a single session, not a reliability measurement.
 
-In [Studio](https://hee55e.github.io/kait-public/), enter `RAILMOTH`, `SAT 16 JAN / SEOUL / 23:30`, choose Acid, leave frequency at 38, and run both. Download Square separately. Change only the time to `23:50` and run again to make the control.
+### Repeating it
 
-```sh
-git clone https://github.com/hee55e/kait-proof
-git clone https://github.com/hee55e/kait-public
-git -C kait-public checkout 1ca026f07dbcf077fc15e3d20cb6fe994974e50c
-python -m pip install playwright pillow
-python -m playwright install chromium
-python kait-proof/replay.py kait-public output
+The workroom is a persistent container. Its notes are in `E:/AI_Projects/kait-demo/studio-workroom/` on the author's machine (not published): `computer_id.txt`, `guestui.py` (computer-server `/cmd` helper), `guest_capture.py` (guest-side X11 capture), `budget.py` (free-space and writable-layer check before writing).
+
+```text
+start   pac.exe start --computer <id>
+backend docker exec <container> bash -lc "cd /home/cua/kait && source env.sh && nohup .venv/bin/python -m kait_os_main.run --profile client_local --port 17801 &"
+open    DISPLAY=:1 chromium --app=http://127.0.0.1:17801/index.html
+record  guest_capture.py 0 60 1440 840 55   (inside the guest, XAUTHORITY=/root/.Xauthority)
+stop    pac.exe stop --computer <id>
 ```
 
-The script compares the two poster exports within one run. Fonts and browser versions can change hashes across machines. It does not invoke the agents. [Grok request library](https://github.com/hee55e/grok-contract)
+The writable layer is about 1.9 GiB (Python environment 1.3 GiB, frontend build 420 MiB, backend source 225 MiB). Cleanup used: pip cache and `__pycache__` removed; the workspace is stopped when not in use.
 
-**한국어** · 공연 정보 하나로 두 규격의 이미지를 저장하고, 원본 정보를 받지 않은 다른 에이전트가 이미지에서 공연 정보를 읽었습니다. 비교용 정사각형의 시간만 20분 늦췄을 때 그 차이를 찾아냈습니다. 위 체험은 로그인 없이 실행되며, 에이전트 호출은 별도입니다.
+---
+
+## Earlier: RAILMOTH, an offline Studio card
+
+The previous entry was a procedural browser card, not this Studio. It is kept for reference: [railmoth/](railmoth/) — a designer changes the time on one export and a separate agent reads the pixels back. It runs offline and calls no model. [Replay script](replay.py) · [Brief](brief.json) · [Grok request library](https://github.com/hee55e/grok-contract)
