@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-02",
+  "where": "independent Computer Use workspace kait-9a53c0ced3954ac682014632 (Linux container, X display :1, 1440x900, dedicated network, no host mounts)",
+  "studio": {
+    "frontend": "kait_studio/dist (1027 files, built)",
+    "backend": "kait_os_main source, python -m kait_os_main.run --profile client_local --port 17801",
+    "database": "sqlite /home/cua/kait/data/kait.db (fresh, empty)",
+    "llm_provider_connected": false
+  },
+  "account": {
+    "email": "operator@example.com",
+    "note": "disposable local account created inside the guest for this recording"
+  },
+  "steps": [
+    {
+      "t": "09:36:23",
+      "action": "registered local account through POST /api/v1/auth/register"
+    },
+    {
+      "t": "09:38",
+      "action": "signed in through the Studio sign-in form with real clicks and typing"
+    },
+    {
+      "t": "09:40:11",
+      "action": "created AI instance 'Workroom Scout' in the Studio UI",
+      "db": "ai_instances 1 row, id ff93d3c0-681b-403a-a7b3-dca59972c8df"
+    },
+    {
+      "t": "09:42:53",
+      "action": "added an LLM node on the canvas and pressed Save",
+      "db": "cognitive_pipeline: 1 node llm_node at (294,160)"
+    },
+    {
+      "t": "09:44",
+      "action": "Ctrl+R reload",
+      "observed": "graph restored from the database"
+    },
+    {
+      "t": "09:47",
+      "action": "closed Chromium and launched it again",
+      "observed": "graph restored from the database"
+    },
+    {
+      "t": "09:51:12",
+      "action": "dragged the LLM node, pressed Save",
+      "db": "llm_node moved to (240,116); output_node present"
+    },
+    {
+      "t": "10:00:07",
+      "action": "dragged both nodes, pressed Save, reloaded, fit view",
+      "db": "llm_node (137,240), output_node (244,473), 2 nodes, 0 edges"
+    }
+  ],
+  "recording": {
+    "file": "studio-workroom.mp4",
+    "captured_frames": 119,
+    "captured_seconds": 55.08,
+    "published_seconds": 29.17,
+    "fps": 12,
+    "size": "1440x840",
+    "codec": "h264",
+    "method": "guest-side X11 capture (PIL ImageGrab) while the guest GUI was operated through computer-server /cmd"
+  },
+  "limits": [
+    "No LLM provider is connected in this workspace, so the LLM node shows a warning badge and no model inference was run.",
+    "The graph has two nodes and no edges; the drag attempt opened the node panel instead of connecting.",
+    "This is one run in a fresh database, not a reliability measurement."
+  ],
+  "hashes": {
+    "01-start.jpg": "549625f813c994bf60e0f8f77799ace4053a163011d5337e37ace28a11b196c9",
+    "02-drag-llm.jpg": "acdac6f9eabd620c2a4501cb6bfbdc1e04a3dd4a611c16e1b04877cb5440bad2",
+    "03-drag-output.jpg": "eeca35189f456c1759d3781c18d6af32159b2d9368a97542499061411d0ede52",
+    "03-reopened.jpg": "be347cd168cbfdcf6101f2bc300b6dab05015c1e8b816a9d04fb6babccc0b157",
+    "04-reopened.jpg": "065694f07fb989e027eeb575ed912632820d0c9850bb19f277232d7e5f98c7a4",
+    "studio-workroom.mp4": "9c9979f5e9cd36f6f3e1921408c655293855cf7c57f4bd12e4a782c5ea6583c8"
+  }
+}
